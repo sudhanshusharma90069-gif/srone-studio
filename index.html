@@ -416,42 +416,42 @@
                                 <div class="grid sm:grid-cols-2 gap-2.5" id="calcItemsContainer">
                                     <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
                                         <span class="flex items-center gap-2.5 text-sm text-slate-200">
-                                            <input type="checkbox" value="149" data-cat="Excel & Data Solutions" data-name="Excel Data Cleaning & Formatting" onchange="calculateEstimate()" checked class="calc-check w-4 h-4 rounded accent-indigo-600">
+                                            <input type="checkbox" value="149" data-cat="Excel & Data Solutions" data-name="Excel Data Cleaning & Formatting" data-task="Data Cleaning & Formatting" onchange="calculateEstimate()" checked class="calc-check w-4 h-4 rounded accent-indigo-600">
                                             <span>Excel Cleaning / Formatting</span>
                                         </span>
                                         <span class="text-xs font-semibold text-emerald-400 whitespace-nowrap">$149</span>
                                     </label>
                                     <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
                                         <span class="flex items-center gap-2.5 text-sm text-slate-200">
-                                            <input type="checkbox" value="399" data-cat="Excel & Data Solutions" data-name="Pivot Tables & Dynamic Dashboard" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
+                                            <input type="checkbox" value="399" data-cat="Excel & Data Solutions" data-name="Pivot Tables & Dynamic Dashboard" data-task="Pivot Tables & Charts Dashboard" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
                                             <span>Excel Dashboard & Formulas</span>
                                         </span>
                                         <span class="text-xs font-semibold text-emerald-400 whitespace-nowrap">$399</span>
                                     </label>
                                     <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
                                         <span class="flex items-center gap-2.5 text-sm text-slate-200">
-                                            <input type="checkbox" value="1499" data-cat="AI Automation" data-name="AI Customer Support Chatbot" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
+                                            <input type="checkbox" value="1499" data-cat="AI Automation" data-name="AI Customer Support Chatbot" data-task="AI Chatbot / Customer Support Assistant" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
                                             <span>AI Customer Support Chatbot</span>
                                         </span>
                                         <span class="text-xs font-semibold text-indigo-400 whitespace-nowrap">$1,499</span>
                                     </label>
                                     <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
                                         <span class="flex items-center gap-2.5 text-sm text-slate-200">
-                                            <input type="checkbox" value="2499" data-cat="AI Automation" data-name="AI Document Processing & Data Extraction" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
+                                            <input type="checkbox" value="2499" data-cat="AI Automation" data-name="AI Document Processing & Data Extraction" data-task="Document & Invoice Data Extraction (AI)" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
                                             <span>AI Document Processing</span>
                                         </span>
                                         <span class="text-xs font-semibold text-indigo-400 whitespace-nowrap">$2,499</span>
                                     </label>
                                     <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
                                         <span class="flex items-center gap-2.5 text-sm text-slate-200">
-                                            <input type="checkbox" value="999" data-cat="CRM Setup & Integration" data-name="CRM Setup & Sales Pipeline Configuration" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
+                                            <input type="checkbox" value="999" data-cat="CRM Setup & Integration" data-name="CRM Setup & Sales Pipeline Configuration" data-task="CRM Setup & Configuration (HubSpot, Zoho, Pipedrive)" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
                                             <span>CRM Setup & Sales Pipeline</span>
                                         </span>
                                         <span class="text-xs font-semibold text-sky-400 whitespace-nowrap">$999</span>
                                     </label>
                                     <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
                                         <span class="flex items-center gap-2.5 text-sm text-slate-200">
-                                            <input type="checkbox" value="299" data-cat="No-Code Integrations" data-name="Zapier / Make.com Workflow Automation" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
+                                            <input type="checkbox" value="299" data-cat="No-Code Integrations" data-name="Zapier / Make.com Workflow Automation" data-task="Zapier / Make.com Workflow" onchange="calculateEstimate()" class="calc-check w-4 h-4 rounded accent-indigo-600">
                                             <span>Zapier / Make.com Workflow</span>
                                         </span>
                                         <span class="text-xs font-semibold text-amber-400 whitespace-nowrap">$299</span>
@@ -1083,7 +1083,7 @@
                 turnaround: '1 - 2 Weeks',
                 icon: 'git-merge',
                 accent: 'sky',
-                subTaskPreselect: 'Sales Pipeline & Deal Stage Automation',
+                subTaskPreselect: ['Sales Pipeline & Deal Stage Automation', 'Website Form, Email & Calendar Integration'],
                 description: 'Connect your CRM to the tools your team already uses. Website forms, email, calendars, and invoicing sync automatically, follow-ups trigger on their own, and dashboards show pipeline health in real time.',
                 features: ['Website form, Gmail/Outlook & calendar sync', 'Automated follow-up sequences & task creation', 'Sales dashboards & revenue reporting']
             },
@@ -1123,7 +1123,7 @@
                 turnaround: '1 - 2 Weeks',
                 icon: 'layout-dashboard',
                 accent: 'amber',
-                subTaskPreselect: 'Airtable Base & Internal Tool',
+                subTaskPreselect: ['Airtable Base & Internal Tool', 'Client Portal (Softr / Glide)'],
                 description: 'Give your team and clients one organized workspace instead of scattered spreadsheets. We build an Airtable system with a Softr or Glide portal for requests, approvals, and status tracking.',
                 features: ['Relational Airtable base & custom views', 'Client or staff portal with secure logins', 'Automated notifications & approvals']
             }
@@ -1312,7 +1312,7 @@
                                     <span class="text-[11px] text-slate-400">• ${item.turnaround}</span>
                                 </div>
                             </div>
-                            <button onclick="selectServiceAndScroll('${item.category}', '${item.subTaskPreselect}', '${item.title}')" class="px-4 py-2.5 rounded-xl text-xs font-bold ${c.btn} shadow transition-all flex items-center gap-1.5">
+                            <button onclick="selectServiceAndScroll('${item.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold ${c.btn} shadow transition-all flex items-center gap-1.5">
                                 <span>Select</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </button>
@@ -1344,7 +1344,7 @@
 
             const tasks = CATEGORY_SUBTASKS[category] || CATEGORY_SUBTASKS['Excel & Data Solutions'];
             container.innerHTML = tasks.map((task, idx) => {
-                const isChecked = precheckedTask ? (task === precheckedTask) : (idx === 0);
+                const isChecked = precheckedTask ? [].concat(precheckedTask).includes(task) : (idx === 0);
                 return `
                     <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/40 cursor-pointer text-xs text-slate-200 transition-all">
                         <input type="checkbox" name="subTasks" value="${task}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-600">
@@ -1355,26 +1355,36 @@
         }
 
         // Quick Select from Hero or Service Card
-        function QuickSelectService(category) {
+        function QuickSelectService(category, precheckedTasks = null) {
             switchMode('client');
             const radios = document.querySelectorAll('input[name="serviceCategory"]');
             radios.forEach(r => {
                 r.checked = (r.value === category);
             });
-            updateSubTasksUI(category);
+            updateSubTasksUI(category, precheckedTasks);
             document.getElementById('post-work').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function selectServiceAndScroll(category, subTask, serviceTitle) {
+        function turnaroundDays(turnaround) {
+            const m = turnaround.match(/(\d+)\s*(Hours|Business Days|Days|Weeks)/);
+            if (!m) return 1;
+            const n = parseInt(m[1], 10);
+            return { 'Hours': 1, 'Business Days': Math.ceil(n * 7 / 5), 'Days': n, 'Weeks': n * 7 }[m[2]];
+        }
+
+        function selectServiceAndScroll(serviceId) {
+            const item = SERVICES_CATALOG.find(s => s.id === serviceId);
+            if (!item) return;
             switchMode('client');
             const radios = document.querySelectorAll('input[name="serviceCategory"]');
             radios.forEach(r => {
-                r.checked = (r.value === category);
+                r.checked = (r.value === item.category);
             });
-            updateSubTasksUI(category, subTask);
+            updateSubTasksUI(item.category, item.subTaskPreselect);
+            if (!deadlineTouched) setDeadlineInDays(turnaroundDays(item.turnaround));
             const titleInput = document.getElementById('projectTitle');
             if (!titleInput.value) {
-                titleInput.value = `Need ${serviceTitle}`;
+                titleInput.value = `Need ${item.title}`;
             }
             document.getElementById('post-work').scrollIntoView({ behavior: 'smooth' });
         }
@@ -1422,7 +1432,8 @@
                 const speed = urgency ? urgency.nextElementSibling.querySelector('div').textContent.trim() : 'Standard';
                 const total = Array.from(checks).reduce((t, c) => t + parseInt(c.value, 10), 0) * (urgency ? parseFloat(urgency.value) : 1);
                 appliedEstimate = { total: Math.round(total), speed, items: names };
-                QuickSelectService(firstCat);
+                const tasks = Array.from(checks).filter(c => c.getAttribute('data-cat') === firstCat).map(c => c.getAttribute('data-task'));
+                QuickSelectService(firstCat, tasks);
                 document.getElementById('projectTitle').value = names;
                 const budget = document.getElementById('projectBudget');
                 budget.selectedIndex = BUDGET_STEPS.findIndex(max => total <= max);
