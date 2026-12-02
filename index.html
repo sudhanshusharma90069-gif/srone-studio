@@ -556,7 +556,7 @@
                             </div>
                             <div class="float-field fl-wrap has-icon">
                                 <i data-lucide="phone" class="w-4 h-4 text-slate-500 absolute left-3.5 top-4 z-10"></i>
-                                <input type="tel" id="clientPhone" placeholder=" " inputmode="tel" maxlength="20" pattern="[+0-9() .\-]{7,20}" title="Enter a valid phone number, e.g. +1 (555) 123-4567" autocomplete="tel" class="fl-input peer w-full pl-10 pr-4 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-indigo-500">
+                                <input type="tel" id="clientPhone" placeholder=" " inputmode="tel" maxlength="20" pattern="[+0-9\(\) .\-]{7,20}" title="Enter a valid phone number, e.g. +1 (555) 123-4567" autocomplete="tel" class="fl-input peer w-full pl-10 pr-4 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-indigo-500">
                                 <label for="clientPhone" class="fl-label">Phone (Optional)</label>
                             </div>
                         </div>
@@ -1696,7 +1696,12 @@
                 const stClass = statusColors[order.status] || statusColors['New Request'];
                 const replySubject = encodeURIComponent(`Your SROne Studio proposal: ${order.title} (#${order.id})`);
                 const replyBody = encodeURIComponent(`Hi ${order.clientName},\n\nThank you for sharing your project brief "${order.title}" (#${order.id}). We have reviewed your requirements and would love to help.\n\nBest regards,\nSROne Studio`);
-                const replyUrl = `mailto:${order.clientEmail}?subject=${replySubject}&body=${replyBody}`;
+                const hasEmail = String(order.clientEmail || '').includes('@');
+                const phoneDigits = String(order.clientPhone || '').replace(/\D/g, '');
+                const replyUrl = hasEmail
+                    ? `mailto:${order.clientEmail}?subject=${replySubject}&body=${replyBody}`
+                    : `https://wa.me/${phoneDigits.length === 10 ? '91' + phoneDigits : phoneDigits}?text=${replyBody}`;
+                const replyLabel = hasEmail ? 'Reply to Client by Email' : 'Reply to Client on WhatsApp';
 
                 return `
                     <div class="glass-card rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition-all space-y-4">
@@ -1777,9 +1782,9 @@
                                     </div>
                                 </div>
 
-                                <a href="${replyUrl}" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow transition-all">
-                                    <i data-lucide="mail" class="w-4 h-4"></i>
-                                    <span>Reply to Client by Email</span>
+                                <a href="${replyUrl}" ${hasEmail ? '' : 'target="_blank" rel="noopener noreferrer"'} class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow transition-all">
+                                    <i data-lucide="${hasEmail ? 'mail' : 'message-circle'}" class="w-4 h-4"></i>
+                                    <span>${replyLabel}</span>
                                 </a>
                             </div>
                         </div>
