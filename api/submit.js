@@ -1,6 +1,7 @@
 const REQUIRED_FIELDS = ['clientName', 'clientEmail', 'title'];
 const MAX_BODY_CHARS = 20000;
 const WEBHOOK_TIMEOUT_MS = 8000;
+const WEBHOOK_ATTEMPTS = 3;
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -31,23 +32,32 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ success: false, error: `Missing fields: ${missing.join(', ')}` });
   }
 
-  try {
-    const upstream = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        event: 'work_submission',
-        source: 'srone-studio',
-        submittedAt: new Date().toISOString(),
-        ...body,
-      }),
-      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
-    });
-    if (!upstream.ok) throw new Error(`Zapier responded with ${upstream.status}`);
-  } catch (error) {
-    console.error('Failed to forward submission to Zapier', error);
-    return res.status(502).json({ success: false, error: 'Unable to submit right now' });
+  const payload = JSON.stringify({
+    event: 'work_submission',
+    source: 'srone-studio',
+    submittedAt: new Date().toISOString(),
+    ...body,
+  });
+
+  let lastError;
+  for (let attempt = 1; attempt <= WEBHOOK_ATTEMPTS; attempt++) {
+    try {
+      const upstream = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+      });
+      if (upstream.ok) return res.status(200).json({ success: true });
+      lastError = new Error(`Webhook responded with ${upstream.status}`);
+      if (upstream.status < 500) break;
+    } catch (error) {
+      lastError = error;
+      if (error.name === 'TimeoutError') break;
+    }
+    if (attempt < WEBHOOK_ATTEMPTS) await new Promise((r) => setTimeout(r, 1000));
   }
 
-  return res.status(200).json({ success: true });
+  console.error('Failed to forward submission to webhook', lastError);
+  return res.status(502).json({ success: false, error: 'Unable to submit right now' });
 };
