@@ -1,4 +1,4 @@
-const REQUIRED_FIELDS = ['clientName', 'clientPhone', 'title'];
+const REQUIRED_FIELDS = ['clientName', 'clientEmail', 'title'];
 const MAX_BODY_CHARS = 20000;
 const WEBHOOK_TIMEOUT_MS = 8000;
 
