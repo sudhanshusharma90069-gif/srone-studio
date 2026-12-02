@@ -1369,7 +1369,16 @@
             const m = turnaround.match(/(\d+)\s*(Hours|Business Days|Days|Weeks)/);
             if (!m) return 1;
             const n = parseInt(m[1], 10);
-            return { 'Hours': 1, 'Business Days': Math.ceil(n * 7 / 5), 'Days': n, 'Weeks': n * 7 }[m[2]];
+            if (m[2] === 'Business Days') {
+                const d = new Date();
+                let days = 0;
+                for (let added = 0; added < n; days++) {
+                    d.setDate(d.getDate() + 1);
+                    if (d.getDay() !== 0 && d.getDay() !== 6) added++;
+                }
+                return days;
+            }
+            return { 'Hours': 1, 'Days': n, 'Weeks': n * 7 }[m[2]];
         }
 
         function selectServiceAndScroll(serviceId) {
